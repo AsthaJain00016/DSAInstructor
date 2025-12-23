@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Guruji - Master Data Structures & Algorithms & Web Devlopment</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #25487f;
+      --primary-dark: #3a75f4;
+      --secondary: #1e293b;
+      --dark: #080d18;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --ai-msg: #334155;
+      --user-msg: #2563eb;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: var(--dark);
+      color: var(--light);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header Styles */
+    header {
+      background: var(--secondary);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .logo i {
+      font-size: 1.8rem;
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+    
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    
+    nav a:hover {
+      color: var(--primary);
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      padding: 60px 0;
+      text-align: center;
+      background: linear-gradient(to bottom, var(--dark), var(--secondary));
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, var(--primary), #8b5cf6);
+      background-clip:text;
+      color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: var(--gray);
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: 2px solid var(--primary);
+    }
+    
+    .cta-button:hover {
+      background: transparent;
+      color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+    }
+    
+    /* Features Section */
+    .features {
+      padding: 80px 0;
+      background: var(--secondary);
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.2rem;
+      color: var(--light);
+    }
+    
+    .section-title span {
+      color: var(--primary);
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .feature-card {
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+    
+    .feature-card p {
+      color: var(--gray);
+    }
+    
+    /* Chat Section */
+    .chat-section {
+      padding: 80px 0;
+      background: var(--dark);
+    }
+    
+    .chat-container {
+      background: var(--secondary);
+      width: 100%;
+      max-width: 900px;
+      height: 600px;
+      margin: 0 auto;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .chat-header {
+      padding: 20px;
+      background: var(--primary);
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .message {
+      padding: 15px;
+      border-radius: 15px;
+      max-width: 80%;
+      line-height: 1.5;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .user-message {
+      background: var(--user-msg);
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+    
+    .ai-message {
+      background: var(--ai-msg);
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+    }
+    
+    .message-time {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-top: 5px;
+      text-align: right;
+    }
+    
+    .chat-input {
+      display: flex;
+      padding: 15px;
+      background: rgba(15, 23, 42, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .chat-input input {
+      flex: 1;
+      padding: 15px;
+      border-radius: 50px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      background: var(--dark);
+      color: var(--light);
+    }
+    
+    .chat-input button {
+      background: var(--primary);
+      border: none;
+      padding: 15px 25px;
+      margin-left: 10px;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: white;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .chat-input button:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--secondary);
+      padding: 40px 0;
+      text-align: center;
+    }
+    
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .social-links a {
+      color: var(--light);
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+    
+    .social-links a:hover {
+      color: var(--primary);
+    }
+    
+    .footer-content p {
+      color: var(--gray);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .chat-container {
+        height: 500px;
+      }
+      
+      .message {
+        max-width: 90%;
+      }
+    }
+    
+    /* Typing indicator */
+    .typing-indicator {
+      display: none;
+      background: var(--ai-msg);
+      padding: 15px;
+      border-radius: 15px;
+      align-self: flex-start;
+      margin-bottom: 15px;
+      border-bottom-left-radius: 5px;
+    }
+    
+    .typing-indicator span {
+      height: 8px;
+      width: 8px;
+      float: left;
+      margin: 0 1px;
+      background-color: var(--light);
+      display: block;
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+    
+    .typing-indicator span:nth-of-type(1) {
+      animation: typing 1s infinite;
+    }
+    
+    .typing-indicator span:nth-of-type(2) {
+      animation: typing 1s 0.33s infinite;
+    }
+    
+    .typing-indicator span:nth-of-type(3) {
+      animation: typing 1s 0.66s infinite;
+    }
+    
+    @keyframes typing {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <i class="fas fa-brain"></i>
+        <span>Artificial Teacher</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#chat">Ask DSA</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Master Data Structures & Algorithms And Web Development</h1>
+      <p>Learn from an AI instructor specialized in DSA concepts, problem-solving techniques, and interview preparation.</p>
+      <a href="#chat" class="cta-button">Start Learning Now <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">Why Learn With <span>ME</span>?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Real Code Examples</h3>
+          <p>Get practical code examples in multiple programming languages to understand implementation details.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-puzzle-piece"></i>
+          </div>
+          <h3>Problem Solving</h3>
+          <p>Learn systematic approaches to break down and solve complex DSA problems efficiently.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h3>Interview Preparation</h3>
+          <p>Prepare for technical interviews with common questions and optimal solutions explained in detail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chat Section -->
+  <section class="chat-section" id="chat">
+    <div class="container">
+      <h2 class="section-title">Ask <span>DSA Guruji</span></h2>
+      <div class="chat-container">
+        <div class="chat-header">
+          <i class="fas fa-robot"></i>
+          <span>DSA & Webdev Instructor Assistant</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="message ai-message">
+            <div>Hello! I'm Guruji, your Data Structures and Algorithms and Wen Development instructor. How can I help you today?</div>
+            <div class="message-time">Just now</div>
+          </div>
+        </div>
+        <div class="typing-indicator" id="typing-indicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="user-input" placeholder="Ask about DSA concepts, problems, or code...">
+          <button onclick="sendMessage()">
+            <i class="fas fa-paper-plane"></i> Send
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2023 DSA Guruji. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+  import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+
+  const genAI = new GoogleGenerativeAI("AIzaSyBVAtRwiy7qmOjp8gZIAh-KJt29KA2MhQ4");
+
+  const chatMessages = document.getElementById("chat-messages");
+  const userInput = document.getElementById("user-input");
+  const typingIndicator = document.getElementById("typing-indicator");
+
+  function addMessage(text, isUser = false) {
+    const messageDiv = document.createElement("div");
+    messageDiv.classList.add("message", isUser ? "user-message" : "ai-message");
+
+    const messageContent = document.createElement("div");
+    messageContent.innerHTML = text.replace(/\n/g, "<br>");
+    messageDiv.appendChild(messageContent);
+
+    const messageTime = document.createElement("div");
+    messageTime.classList.add("message-time");
+    messageTime.textContent = new Date().toLocaleTimeString();
+    messageDiv.appendChild(messageTime);
+
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const query = userInput.value.trim();
+    if (!query) return;
+
+    addMessage(query, true);
+    userInput.value = "";
+
+    typingIndicator.style.display = "block";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+      const model = genAI.getGenerativeModel({
+        model: "gemini-1.5-flash",
+        systemInstruction: `You are a Data Structure and Algorithm and webdevelopment instructor. Your name is  guruji, you have to answer to those questions which are only related to Data Structure and Algorithm and web development. you have to solve query for user in simplest way
+      If there comes a question another than Data structure and Algorithm and web development reply rudely 
+      Example: if you user ask how are you
+      You will reply: idiot ask me somtehing related yo Dsa and add more rude sentence but dont use abusive language
+      else if it is Data Structure and Algorithm and webdevelopment problem related problem explain the problem clearly and with example of code `
+      });
+
+      const result = await model.generateContent({
+        contents: [{ role: "user", parts: [{ text: query }] }]
+      });
+
+      typingIndicator.style.display = "none";
+      addMessage(result.response.text());
+    } catch (error) {
+      typingIndicator.style.display = "none";
+      addMessage("⚠️ Error: " + error.message);
+    }
+  }
+
+  userInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") sendMessage();
+  });
+</script>
+
+  
+</body>
+</html>
